@@ -1,5 +1,106 @@
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9")
+    no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Navbar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  padding: 15px 40px;
+}
+
+.logo {
+  color: white;
+  font-size: 32px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+}
+
+.nav-links a:hover {
+  color: hotpink;
+}
+
+/* Pages */
+
+.page {
+  text-align: center;
+  color: white;
+  margin-top: 120px;
+}
+
+.page h1 {
+  font-size: 60px;
+}
+
+.page p {
+  font-size: 24px;
+  margin-top: 15px;
+}
+
+/* Login/Register */
+
+.form-container {
+  width: 350px;
+
+  margin: 100px auto;
+
+  background: rgba(255, 255, 255, 0.2);
+
+  padding: 30px;
+
+  border-radius: 15px;
+
+  backdrop-filter: blur(10px);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+
+  border: none;
+  border-radius: 8px;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 12px;
+
+  background: hotpink;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
 }

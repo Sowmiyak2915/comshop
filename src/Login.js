@@ -1,40 +1,63 @@
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
 
-const navigate = useNavigate();
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-axios.post("http://localhost:5000/login", {
-  email,
-  password,
-})
-.then((result) => {
-  if (result.data.status === "success") {
-    navigate("/home");
-  } else {
-    alert(result.data.message);
-  }
-});
-<form onSubmit={handleSubmit} className="login-form">
+  const navigate = useNavigate();
 
-  <h2>Cosmetic Store Login</h2>
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  <input
-    type="email"
-    placeholder="Email"
-    onChange={(e)=>setEmail(e.target.value)}
-  />
+    axios
+      .post("http://localhost:5000/login", {
+        email,
+        password,
+      })
+      .then((result) => {
+        if (result.data.status === "success") {
+          navigate("/home");
+        } else {
+          alert(result.data.message);
+        }
+      })
+      .catch((err) => console.log(err));
+  };
 
-  <input
-    type="password"
-    placeholder="Password"
-    onChange={(e)=>setPassword(e.target.value)}
-  />
+  return (
+    <div>
+      <form onSubmit={handleSubmit}>
+        <h2>Login</h2>
 
-  <button type="submit">Login</button>
+        <input
+          type="email"
+          placeholder="Email"
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-  <p>
-    Don't have an account?
-    <a href="/register"> Register Here</a>
-  </p>
+        <br />
+        <br />
 
-</form>
+        <input
+          type="password"
+          placeholder="Password"
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <br />
+        <br />
+
+        <button type="submit">Login</button>
+
+        <p>
+          Don't have an account?
+          <Link to="/register"> Register Here</Link>
+        </p>
+      </form>
+    </div>
+  );
+}
+
+export default Login;
