@@ -1,0 +1,28 @@
+.register-container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#ffe6f0;
+}
+
+.register-form{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  width:300px;
+}
+
+.register-form input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+.register-form button{
+  width:100%;
+  padding:10px;
+  background:#ff4d94;
+  color:white;
+  border:none;
+}
