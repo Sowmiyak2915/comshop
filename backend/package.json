@@ -1,0 +1,10 @@
+{
+  "name": "my-app",
+  "version": "1.0.0",
+  "description": "My Node.js application",
+  "main": "dp.js",
+  "scripts": {
+    "start": "node dp.js"
+  },
+  "dependencies": {}
+}
