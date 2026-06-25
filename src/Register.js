@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useState } from 'react';
 import axios from 'axios';
 import './reg.css';
@@ -49,7 +50,10 @@ function Register() {
         />
 
         <button type="submit">Register</button>
-
+<p>
+  Already have an account?
+  <Link to="/"> Login Here</Link>
+</p>
       </form>
 
     </div>

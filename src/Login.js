@@ -1,50 +1,40 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import './login.css';
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-function Login() {
+const navigate = useNavigate();
 
-  const [email,setEmail] = useState("");
-  const [password,setPassword] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    axios.post("http://localhost:5000/login", {
-      email,
-      password
-    })
-    .then(result => {
-      alert(result.data);
-    })
-    .catch(err => console.log(err));
+axios.post("http://localhost:5000/login", {
+  email,
+  password,
+})
+.then((result) => {
+  if (result.data.status === "success") {
+    navigate("/home");
+  } else {
+    alert(result.data.message);
   }
+});
+<form onSubmit={handleSubmit} className="login-form">
 
-  return (
-    <div className="login-container">
+  <h2>Cosmetic Store Login</h2>
 
-      <form onSubmit={handleSubmit} className="login-form">
+  <input
+    type="email"
+    placeholder="Email"
+    onChange={(e)=>setEmail(e.target.value)}
+  />
 
-        <h2>Cosmetic Store Login</h2>
+  <input
+    type="password"
+    placeholder="Password"
+    onChange={(e)=>setPassword(e.target.value)}
+  />
 
-        <input
-          type="email"
-          placeholder="Email"
-          onChange={(e)=>setEmail(e.target.value)}
-        />
+  <button type="submit">Login</button>
 
-        <input
-          type="password"
-          placeholder="Password"
-          onChange={(e)=>setPassword(e.target.value)}
-        />
+  <p>
+    Don't have an account?
+    <a href="/register"> Register Here</a>
+  </p>
 
-        <button type="submit">Login</button>
-
-      </form>
-
-    </div>
-  );
-}
-
-export default Login;
+</form>

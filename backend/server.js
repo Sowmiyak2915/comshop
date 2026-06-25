@@ -1,45 +1,27 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-
-const app = express();
-
-app.use(express.json());
-app.use(cors());
-
-mongoose.connect("mongodb://127.0.0.1:27017/cosmeticDB")
-.then(() => console.log("MongoDB Connected"))
-.catch(err => console.log(err));
-
-const UserSchema = new mongoose.Schema({
-    name: String,
-    email: String,
-    password: String
-});
-
-const User = mongoose.model("users", UserSchema);
-
-app.post("/register", async (req, res) => {
-    try {
-        const user = await User.create(req.body);
-        res.json(user);
-    } catch (err) {
-        res.status(500).json(err);
-    }
-});
-
 app.post("/login", async (req, res) => {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+  const user = await User.findOne({ email });
 
-    if (user && user.password === password) {
-        res.json("Success");
-    } else {
-        res.json("Invalid Credentials");
-    }
+  if (!user) {
+    return res.json({ status: "error", message: "User not found" });
+  }
+
+  if (user.password !== password) {
+    return res.json({ status: "error", message: "Wrong Password" });
+  }
+
+  res.json({ status: "success", message: "Login Successful" });
 });
-
-app.listen(5000, () => {
-    console.log("Server Running on Port 5000");
+app.get("/totalUsers", async (req, res) => {
+  const count = await User.countDocuments();
+  res.json({ totalUsers: count });
+});
+app.get("/totalUsers", async (req, res) => {
+  const count = await User.countDocuments();
+  res.json({ totalUsers: count });
+});
+app.get("/totalUsers", async (req, res) => {
+  const count = await User.countDocuments();
+  res.json({ totalUsers: count });
 });
