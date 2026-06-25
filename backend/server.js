@@ -1,27 +1,35 @@
-app.post("/login", async (req, res) => {
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.post("/register", (req, res) => {
+  const { name, email, password } =
+    req.body;
+
+  console.log(name, email, password);
+
+  res.json({
+    message:
+      "User Registered Successfully",
+  });
+});
+
+app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
+  console.log(email, password);
 
-  if (!user) {
-    return res.json({ status: "error", message: "User not found" });
-  }
+  res.json({
+    message: "Login Successful",
+  });
+});
 
-  if (user.password !== password) {
-    return res.json({ status: "error", message: "Wrong Password" });
-  }
-
-  res.json({ status: "success", message: "Login Successful" });
-});
-app.get("/totalUsers", async (req, res) => {
-  const count = await User.countDocuments();
-  res.json({ totalUsers: count });
-});
-app.get("/totalUsers", async (req, res) => {
-  const count = await User.countDocuments();
-  res.json({ totalUsers: count });
-});
-app.get("/totalUsers", async (req, res) => {
-  const count = await User.countDocuments();
-  res.json({ totalUsers: count });
+app.listen(5000, () => {
+  console.log(
+    "Server running on port 5000"
+  );
 });
